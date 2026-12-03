@@ -1,0 +1,20 @@
+# 虚拟环境
+.venv/
+venv/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 运行时配置（含 API Key，不入库）
+config.json
+
+# 模型缓存与本地文件
+models/
+*.wav
+*.log
+
+# 编辑器
+.idea/
+.vscode/
+.DS_Store
