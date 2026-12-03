@@ -28,13 +28,18 @@ def _register_nvidia_dll_dirs() -> None:
         roots.extend(site.getsitepackages())
     except Exception:
         pass
+    found = []
     for root in roots:
         pattern = os.path.join(root, "nvidia", "*", "bin")
         for path in glob.glob(pattern):
+            found.append(path)
             try:
                 os.add_dll_directory(path)
             except Exception:
                 pass
+    if found:
+        # 同时写进 PATH，保证 DLL 之间的相互依赖也能被找到
+        os.environ["PATH"] = os.pathsep.join(found) + os.pathsep + os.environ.get("PATH", "")
 
 
 class ASRError(RuntimeError):

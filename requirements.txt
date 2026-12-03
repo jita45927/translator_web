@@ -15,7 +15,7 @@ requests>=2.32.0
 # 界面
 PySide6>=6.7.0
 
-# 可选：让 CT2 走 GPU 推理（GTX 1070 需要 CUDA 12 + cuDNN 9 运行库）
-# 下载量较大，纯 CPU 也能实时运行，需要时再取消注释安装：
-# nvidia-cublas-cu12
-# nvidia-cudnn-cu12
+# GPU 推理运行库（cTranslate2 需要 CUDA 12 + cuDNN 9）
+# 纯 CPU 也能实时运行；不需要 GPU 时可以把这两行删掉，能省约 1.2GB
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.9.0.52
